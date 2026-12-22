@@ -1,0 +1,37 @@
+<mujoco model="planar_arm_2dof">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <quality shadowsize="2048"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.25 0.35 0.45" rgb2="0.07 0.09 0.12" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.75 0.75 0.75" rgb2="0.55 0.55 0.55"/>
+    <material name="grid" texture="grid" texrepeat="4 4" reflectance="0.2"/>
+  </asset>
+  <worldbody>
+    <light name="light" pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="2 2 0.05" material="grid"/>
+    <body name="base" pos="0 0 0">
+      <geom type="cylinder" size="0.07 0.05" pos="0 0 0.05" rgba="0.25 0.25 0.25 1" contype="0" conaffinity="0"/>
+      <body name="link1" pos="0 0 0.1">
+        <joint name="joint1" type="hinge" axis="0 1 0" range="-2.8 2.8" damping="2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.45" size="0.03" rgba="0.15 0.55 0.9 1"/>
+        <body name="link2" pos="0 0 0.45">
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-2.5 2.5" damping="2"/>
+          <geom type="capsule" fromto="0 0 0 0 0 0.35" size="0.025" rgba="0.95 0.5 0.1 1"/>
+          <site name="ee" pos="0 0 0.35" size="0.025" rgba="0.1 1 0.2 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act1" joint="joint1" kp="200" ctrlrange="-2.5 2.5" forcerange="-40 40"/>
+    <position name="act2" joint="joint2" kp="120" ctrlrange="-2.2 2.2" forcerange="-25 25"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.4 -0.7"/>
+  </keyframe>
+</mujoco>

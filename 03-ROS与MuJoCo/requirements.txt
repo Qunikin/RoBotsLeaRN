@@ -1,0 +1,8 @@
+# 03 ROS 与 MuJoCo：MuJoCo 演示依赖（ROS 2 需另行安装）
+mujoco>=3.2
+numpy>=2.0
+matplotlib>=3.9
+imageio>=2.35
+imageio-ffmpeg>=0.5
+jupyter>=1.1
+ipykernel>=6

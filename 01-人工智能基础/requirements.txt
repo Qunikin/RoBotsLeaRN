@@ -1,0 +1,6 @@
+# 01 人工智能基础
+torch>=2.7
+numpy>=2.0
+matplotlib>=3.9
+jupyter>=1.1
+ipykernel>=6

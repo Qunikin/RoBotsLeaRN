@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="900" height="390" fill="#fbfdff"/>
+<text x="450" y="32" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle" opacity="1.0">前向算数值，反向用链式法则算梯度</text>
+<rect x="50" y="85" width="170" height="78" rx="12" fill="#eef4ff" fill-opacity="1.0" stroke="#3763c7" stroke-width="1.7"/><text x="135.0" y="120.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">x, w, b</text><text x="135.0" y="141.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">输入/参数</text>
+<path d="M 220,124.0 L 270,124.0" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arrow-blue)"/>
+<rect x="270" y="85" width="170" height="78" rx="12" fill="#eef4ff" fill-opacity="1.0" stroke="#3763c7" stroke-width="1.7"/><text x="355.0" y="120.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">z = w x + b</text><text x="355.0" y="141.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">线性结果</text>
+<path d="M 440,124.0 L 490,124.0" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arrow-blue)"/>
+<rect x="490" y="85" width="170" height="78" rx="12" fill="#eef4ff" fill-opacity="1.0" stroke="#3763c7" stroke-width="1.7"/><text x="575.0" y="120.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">a = σ(z)</text><text x="575.0" y="141.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">激活值</text>
+<path d="M 660,124.0 L 710,124.0" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arrow-blue)"/>
+<rect x="710" y="85" width="170" height="78" rx="12" fill="#eef4ff" fill-opacity="1.0" stroke="#3763c7" stroke-width="1.7"/><text x="795.0" y="120.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">L = (a - y)²</text><text x="795.0" y="141.0" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">损失</text>
+<path d="M 740,163 L 740,225" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+<path d="M 740,225 L 140,225" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+<path d="M 140,225 L 140,165" fill="none" stroke="#dc2626" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+<text x="450" y="213" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="600" fill="#b91c1c" text-anchor="middle" opacity="1.0">反向传播：∂L/∂w = ∂L/∂a · ∂a/∂z · ∂z/∂w</text>
+<text x="450" y="282" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="normal" fill="#b91c1c" text-anchor="middle" opacity="1.0">∂L/∂z = 2(a - y) · σ&#x27;(z)</text>
+<text x="450" y="316" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="14" font-weight="normal" fill="#b91c1c" text-anchor="middle" opacity="1.0">∂z/∂w = x，∂z/∂b = 1</text>
+<text x="450" y="360" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">autograd 负责记录计算图并自动累加梯度；梯度检查可用数值差分核对</text>
+</svg>

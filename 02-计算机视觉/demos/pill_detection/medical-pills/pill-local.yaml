@@ -1,0 +1,5 @@
+# 本项目的本地数据配置；不写 path，默认使用本 YAML 所在目录作为数据根目录
+train: images/train
+val: images/val
+names:
+  0: pill

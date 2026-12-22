@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="375" viewBox="0 0 960 375" role="img">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="960" height="375" fill="#fbfdff"/>
+<text x="420" y="32" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle" opacity="1.0">2 自由度平面机械臂：关节空间 -&gt; 末端空间</text>
+<line x1="160" y1="280" x2="160" y2="60" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<line x1="160" y1="280" x2="330" y2="280" stroke="#94a3b8" stroke-dasharray="5 4"/>
+<text x="168" y="60" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">z</text>
+<text x="335" y="274" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">x</text>
+<line x1="160" y1="280" x2="231.69705454388077" y2="177.60599446387602" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<line x1="231.69705454388077" y1="177.60599446387602" x2="181.69705454388077" y2="91.00345408543214" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+<circle cx="160" cy="280" r="7" fill="#1e293b"/>
+<text x="160" y="302" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" opacity="1.0">base</text>
+<circle cx="231.69705454388077" cy="177.60599446387602" r="7" fill="#1e293b"/>
+<text x="231.69705454388077" y="163.60599446387602" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" opacity="1.0">joint 2</text>
+<circle cx="181.69705454388077" cy="91.00345408543214" r="7" fill="#1e293b"/>
+<text x="181.69705454388077" y="77.00345408543214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" opacity="1.0">EE</text>
+<path d="M 160,235 A 45 45 0 0 1 182.9,247.2" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+<text x="176" y="227" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#2563eb" text-anchor="middle" opacity="1.0">q1</text>
+<text x="201.69705454388077" y="172.60599446387602" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#f97316" text-anchor="middle" opacity="1.0">q2</text>
+<text x="177.84852727194038" y="228.802997231938" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#1d4ed8" text-anchor="middle" opacity="1.0">L1</text>
+<text x="228.69705454388077" y="134.30472427465406" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#c2410c" text-anchor="middle" opacity="1.0">L2</text>
+<text x="740" y="90" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start" opacity="1.0">正运动学（平面）</text>
+<text x="700" y="122" font-family="'DejaVu Sans Mono',monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start" opacity="1.0">x = L1·sin(q1) + L2·sin(q1+q2)</text>
+<text x="700" y="152" font-family="'DejaVu Sans Mono',monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start" opacity="1.0">z = L1·cos(q1) + L2·cos(q1+q2)</text>
+<text x="700" y="190" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" opacity="1.0">逆运动学：给 (x, z) 求 q1, q2</text>
+<text x="700" y="220" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" opacity="1.0">关节控制常用位置/速度/力矩环</text>
+<text x="420" y="345" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">MuJoCo 里 qpos 是关节角，ctrl 是目标；物理步进 + actuator 产生运动</text>
+</svg>

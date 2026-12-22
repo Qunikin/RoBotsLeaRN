@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# 本机环境与缓存（不提交）
+.conda/
+.venv/
+.venv-*/
+.cache/
+models/
+external/
+.uv-cache/
+
+# 训练/运行产物
+runs/
+wandb/
+*.log
+
+# 编辑器/系统
+.DS_Store

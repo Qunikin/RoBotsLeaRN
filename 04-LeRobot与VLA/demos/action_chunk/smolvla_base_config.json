@@ -1,0 +1,18 @@
+{
+  "_source": "https://huggingface.co/lerobot/smolvla_base/blob/main/config.json",
+  "type": "smolvla",
+  "chunk_size": 50,
+  "n_action_steps": 50,
+  "num_steps": 10,
+  "input_features": {
+    "observation.state": {"type": "STATE", "shape": [6]},
+    "observation.images.camera1": {"type": "VISUAL", "shape": [3, 256, 256]},
+    "observation.images.camera2": {"type": "VISUAL", "shape": [3, 256, 256]},
+    "observation.images.camera3": {"type": "VISUAL", "shape": [3, 256, 256]}
+  },
+  "output_features": {
+    "action": {"type": "ACTION", "shape": [6]}
+  },
+  "max_state_dim": 32,
+  "max_action_dim": 32
+}

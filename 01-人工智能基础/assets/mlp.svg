@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="405" viewBox="0 0 900 405" role="img">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
+</defs>
+<rect width="900" height="405" fill="#fbfdff"/>
+<text x="430" y="32" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle" opacity="1.0">MLP：逐层做线性变换 + 非线性激活</text>
+<path d="M 137,130 L 313,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,130 L 313,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,130 L 313,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,130 L 313,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,230 L 313,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,230 L 313,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,230 L 313,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 137,230 L 313,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,70 L 523,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,70 L 523,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,70 L 523,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,70 L 523,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,140 L 523,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,140 L 523,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,140 L 523,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,140 L 523,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,210 L 523,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,210 L 523,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,210 L 523,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,210 L 523,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,280 L 523,70" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,280 L 523,140" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,280 L 523,210" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 347,280 L 523,280" stroke="#94a3b8" stroke-width="1" opacity="0.45"/>
+<path d="M 557,70 L 733,180" stroke="#94a3b8" stroke-width="1.2" opacity="0.6"/>
+<path d="M 557,140 L 733,180" stroke="#94a3b8" stroke-width="1.2" opacity="0.6"/>
+<path d="M 557,210 L 733,180" stroke="#94a3b8" stroke-width="1.2" opacity="0.6"/>
+<path d="M 557,280 L 733,180" stroke="#94a3b8" stroke-width="1.2" opacity="0.6"/>
+<circle cx="120" cy="130" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="120" y="134" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">x1</text>
+<circle cx="120" cy="230" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="120" y="234" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">x2</text>
+<circle cx="330" cy="70" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="330" y="74" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h</text>
+<circle cx="330" cy="140" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="330" y="144" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h</text>
+<circle cx="330" cy="210" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="330" y="214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h</text>
+<circle cx="330" cy="280" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="330" y="284" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h</text>
+<circle cx="540" cy="70" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="540" y="74" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h&#x27;</text>
+<circle cx="540" cy="140" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="540" y="144" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h&#x27;</text>
+<circle cx="540" cy="210" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="540" y="214" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h&#x27;</text>
+<circle cx="540" cy="280" r="19" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="540" y="284" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">h&#x27;</text>
+<circle cx="750" cy="180" r="20" fill="#dbeafe" stroke="#3763c7" stroke-width="1.5"/><text x="750" y="184" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" opacity="1.0">ŷ</text>
+<text x="120" y="325" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">输入层</text>
+<text x="330" y="325" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">隐藏层 1</text>
+<text x="330" y="344" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">(W1, b1)</text>
+<text x="540" y="325" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">隐藏层 2</text>
+<text x="540" y="344" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle" opacity="1.0">(W2, b2)</text>
+<text x="750" y="325" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle" opacity="1.0">输出</text>
+<text x="220" y="185" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">W1, b1</text>
+<text x="430" y="185" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">W2, b2</text>
+<text x="645" y="185" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">W3, b3</text>
+<text x="430" y="374" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle" opacity="1.0">每个节点：z = W·h + b，a = σ(z)；σ 可选 ReLU / Tanh / Sigmoid</text>
+<text x="390" y="35" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','DejaVu Sans',sans-serif" font-size="1" font-weight="normal" fill="#1f2937" text-anchor="middle" opacity="1.0"></text>
+</svg>

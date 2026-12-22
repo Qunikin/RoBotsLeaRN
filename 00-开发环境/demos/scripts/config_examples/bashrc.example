@@ -1,0 +1,23 @@
+# 追加到 ~/.bashrc 的个人配置示例（按需取消注释）
+# 立即生效：source ~/.bashrc
+
+# Hugging Face 国内镜像
+export HF_ENDPOINT="https://hf-mirror.com"
+export TOKENIZERS_PARALLELISM="false"
+
+# 只使用第 0 张 GPU；不要多任务抢占同一张卡
+export CUDA_VISIBLE_DEVICES="0"
+
+# uv 缓存目录（家目录可写时无需设置）
+# export UV_CACHE_DIR="$HOME/.cache/uv"
+
+# 工具路径
+export PATH="$HOME/.local/bin:$PATH"
+
+# 常用别名
+alias ll="ls -alF"
+alias gpu="nvidia-smi"
+alias envshow="conda info --envs"
+
+# 令牌只放本地环境，切勿提交到仓库
+# export HF_TOKEN="hf_xxx"

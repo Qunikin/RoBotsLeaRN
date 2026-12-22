@@ -1,0 +1,25 @@
+{
+  "selected_target_id": 15,
+  "target": {
+    "id": 15,
+    "proximity_rank": 1,
+    "proximity": 4.9378,
+    "sam_iou": 0.9779,
+    "mask_area_px": 2787,
+    "center_xy": [
+      222.36634373878724,
+      425.81234302116974
+    ],
+    "major_axis_px": 82.11008516668018,
+    "minor_axis_px": 43.52267102067012,
+    "major_yaw_deg": 102.64522958397669,
+    "grasp_yaw_deg": 12.645229583976686,
+    "gripper_width_px": 52.22720522480414,
+    "aspect_ratio": 1.886604917416117,
+    "valid": true,
+    "reject_reasons": []
+  },
+  "num_detections": 50,
+  "num_valid": 50,
+  "assumption": "proximity is relative inverse depth; 3D grasp requires calibration"
+}
