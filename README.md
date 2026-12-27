@@ -1,102 +1,125 @@
-# RoBotsLeaRN · 具身智能学习项目
+# 具身智能学习大纲
 
 <a id="toc"></a>
+
 ## 目录
-- [入口](#entry)
-- [五个模块](#modules)
-- [已验证内容](#verified)
-- [快速使用](#start)
-- [目录结构](#tree)
-- [数据与许可](#data)
-- [参考](#refs)
 
-<a id="entry"></a>
-## 入口
-- **学习路径与全部跳转链接**：[学习大纲](学习大纲.md)
-- 5 个文件夹、26 篇理论文档、10+ 个演示（含 5 个 Jupyter）
-- 约定：**conda 创建环境，uv 安装依赖**；不要求再用 uv 建第二套环境
+- [模块 0：论文查询](#m0)
+- [模块 1：开发环境](#m1)
+- [模块 2：人工智能基础](#m2)
+- [模块 3：计算机视觉](#m3)
+- [模块 4：ROS 2 与 MuJoCo](#m4)
+- [模块 5：LeRobot 与 VLA](#m5)
+- [模块 6：智能体开发](#m6)
+- [验收清单](#check)
 
-<a id="modules"></a>
-## 五个模块
-| 编号 | 主题 | 文件夹 | 入口 |
+<a id="m0"></a>
+
+## 模块 0：论文查询
+
+| 文档 | 关键内容 | 演示 | 完成标志 |
 | --- | --- | --- | --- |
-| 0 | 开发环境：Python/uv/HF/AutoDL/Linux/CUDA | `00-开发环境/` | [README](00-开发环境/README.md) |
-| 1 | 人工智能基础：网络、反向传播、梯度、网络种类 | `01-人工智能基础/` | [README](01-人工智能基础/README.md) |
-| 2 | 计算机视觉：CNN/ViT/GNN、YOLO、SAM、Depth、LingBot、抓取决策 | `02-计算机视觉/` | [README](02-计算机视觉/README.md) |
-| 3 | ROS 2 通信与 MuJoCo 机械臂运动 | `03-ROS与MuJoCo/` | [README](03-ROS与MuJoCo/README.md) |
-| 4 | LeRobot / SmolVLA：动作块、训练评估与优化 | `04-LeRobot与VLA/` | [README](04-LeRobot与VLA/README.md) |
+| [论文查询指南](00-论文查询/README.md) | Scopus / Web of Science / ACM / IEEE 覆盖与入口；关键词拆解生成检索式；按引用排序；摘要三层筛选；精读重点（图与流程）；用 AI 读摘要、图片、流程 | — | 能独立检索出 A/B/C 分层文献表并写出方向判断 |
 
-> 编号说明：原需求列出了 0/1/2/4 与 ROS，但要求 5 个文件夹；为了让目录连续，03 承载 **ROS + MuJoCo** 基础（含终端消息与机械臂演示），04 聚焦 LeRobot/SmolVLA，另有 [ROS 2 联调文档](04-LeRobot与VLA/理论/04-ROS2与LeRobot联调.md) 承接两者。
+<a id="m1"></a>
 
-<a id="verified"></a>
-## 已验证内容
-| 模块 | 已执行 | 未执行/需外部条件 |
-| --- | --- | --- |
-| 00 | uv 可编辑安装、Linux 命令 demo、CUDA 自检、HF 小模型下载与加载 | AutoDL 为文档说明 |
-| 01 | quadratic_fit.ipynb（已执行，带输出）；GNN 脚本 | — |
-| 02 | YOLO26n 在 medical-pills 上训练 40 epochs（CPU）：mAP50 0.988、mAP50-95 0.842；YOLO+SAM+Depth+决策 notebook（已执行） | LingBot-Map 需 CUDA GPU |
-| 03 | MuJoCo 2-DoF 机械臂（无头渲染 GIF + 轨迹），RMSE ≈0.04/0.03 rad | ROS 2 终端演示需安装 ROS 2（本机未装） |
-| 04 | action_chunk.ipynb（已执行）；单元测试 | 真实 SmolVLA/LIBERO 训练需 GPU（脚本未执行） |
+## 模块 1：开发环境
 
-<a id="start"></a>
-## 快速使用
-```bash
-# 1) 每个模块读 README 的 Quick Start，或从 00 开始
-conda create -n embodied -c conda-forge python=3.12 -y
-conda activate embodied
-python -m pip install -U uv
-uv pip install --python "$CONDA_PREFIX/bin/python" -r 00-开发环境/requirements.txt
+| 文档                                                      | 关键内容                            | 演示                                                                      | 完成标志                    |
+| --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------- | --------------------------- |
+| [01 Python虚拟环境](01-开发环境/理论/01-Python虚拟环境.md) | conda 建环境、uv 装依赖、可编辑安装 | [uv_editable_demo](01-开发环境/demos/uv_editable_demo/README.md)           | 能独立建/删环境             |
+| [02 uv工具](01-开发环境/理论/02-uv工具.md)                 | uv pip/tool、缓存                   | [uv_conda_hf_demo.sh](01-开发环境/demos/scripts/uv_conda_hf_demo.sh)       | 会用 --python 绑定环境      |
+| [03 HuggingFace](01-开发环境/理论/03-HuggingFace使用.md)   | 镜像/登录/下载/缓存                 | [hf_download_demo.py](01-开发环境/demos/scripts/hf_download_demo.py)       | 能下载并加载本地模型        |
+| [04 AutoDL](01-开发环境/理论/04-AutoDL使用.md)             | 租卡/数据盘/端口/tmux               | —                                                                        | 能上传数据并跑长任务        |
+| [05 Linux基础](01-开发环境/理论/05-Linux基础命令.md)       | 文件/权限/进程/网络/归档            | [linux_commands_demo.sh](01-开发环境/demos/scripts/linux_commands_demo.sh) | 不看教程能完成常用操作      |
+| [06 Linux环境配置](01-开发环境/理论/06-Linux环境配置.md)   | .bashrc/profile.d/PATH/conda        | [config_examples](01-开发环境/demos/scripts/config_examples/README.md)     | 能定位环境变量来源          |
+| [07 软件包类型](01-开发环境/理论/07-Linux软件包类型.md)    | apt/deb/源码/run/conda/wheel        | —                                                                        | 知道该用 apt、conda 还是 uv |
+| [08 驱动与CUDA](01-开发环境/理论/08-驱动与CUDA配置.md)     | 驱动/Toolkit/cuDNN/PyTorch 轮子     | [cuda_check.py](01-开发环境/demos/scripts/cuda_check.py)                   | 能判断 torch 为什么不用 GPU |
+| [09 Docker使用教程](01-开发环境/理论/09-Docker使用教程.md) | 镜像/容器/卷、Dockerfile、GPU 容器 | [docker_demo](01-开发环境/demos/docker_demo/README.md)                       | 能构建镜像并运行容器       |
 
-# 2) 先打开学习大纲，按链接跳转
-# 3) 运行 Jupyter 选对应模块
-```
+<a id="m2"></a>
 
-真实的 GPU 任务（YOLO 长训练、SAM/Depth、LingBot、SmolVLA）建议在 AutoDL 等 GPU 机器上按各 README 的环境命令执行。
+## 模块 2：人工智能基础
 
-<a id="tree"></a>
-## 目录结构
-```text
-.
-├── README.md
-├── 学习大纲.md
-├── medical-pills.zip                  # 原始数据（已解压到 02-.../medical-pills）
-├── 00-开发环境/
-│   ├── README.md
-│   ├── requirements.txt
-│   ├── 理论/                           # 8 篇：环境/uv/HF/AutoDL/Linux/CUDA
-│   └── demos/                          # uv 可编辑包、脚本、配置示例
-├── 01-人工智能基础/
-│   ├── 理论/                           # 3 篇
-│   └── demos/quadratic_fit/            # Jupyter 已执行
-│       └── assets/                     # 拟合图
-├── 02-计算机视觉/
-│   ├── 理论/                           # 8 篇
-│   └── demos/
-│       ├── cv_basics/                   # Jupyter 已执行
-│       ├── pill_detection/              # 训练脚本 + 权重 + 数据
-│       ├── sam_depth_pipeline/          # YOLO+SAM+Depth + 三联图 + LingBot 脚本
-│       └── decision/                    # 抓取候选与几何
-├── 03-ROS与MuJoCo/
-│   ├── 理论/                           # 3 篇
-│   └── demos/
-│       ├── ros2_talk/                   # ROS 2 包
-│       └── mujoco_arm/                  # 2-DoF 机械臂 + GIF
-├── 04-LeRobot与VLA/
-│   ├── 理论/                           # 4 篇
-│   └── demos/
-│       ├── action_chunk/                # Jupyter 已执行
-│       └── smolvla_libero/              # GPU 环境/训练脚本 + 参考说明
-```
+| 文档                                                                  | 关键内容                         | 演示                                                                          | 完成标志              |
+| --------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------- | --------------------- |
+| [01 神经网络与训练流程](02-人工智能基础/理论/01-神经网络与训练流程.md) | 前向、损失、优化器、训练循环     | [quadratic_fit.ipynb](02-人工智能基础/demos/quadratic_fit/quadratic_fit.ipynb) | 解释训练四步顺序      |
+| [02 反向传播与梯度](02-人工智能基础/理论/02-反向传播与梯度.md)         | 链式法则、autograd、梯度检查     | [quadratic_fit](02-人工智能基础/demos/quadratic_fit/README.md)                 | 能手算 \\(w,b\\) 梯度 |
+| [03 网络与学习范式](02-人工智能基础/理论/03-网络与学习范式.md)         | 监督/自监督/RL/模仿；CNN/GNN/ViT | [GNN 消息传递](02-人工智能基础/demos/gnn_message_passing/README.md)            | 能按任务选网络        |
 
-<a id="data"></a>
-## 数据与许可
-- 药片检测数据：[Ultralytics Medical Pills](https://docs.ultralytics.com/datasets/detect/medical-pills)，1 类 pill，507 图 / 5594 框；部分背景图无目标。数据与标注受 Ultralytics / 原始图片许可约束，仅作学习使用。
-- 本仓库中的 YOLO 权重由该数据集在 CPU 上训练得到（[pill_yolo26n_best.pt](02-计算机视觉/demos/pill_detection/weights/pill_yolo26n_best.pt)）。
-- SAM、Depth Anything、SmolVLA、LingBot 等模型按各自仓库/模型卡许可使用；本仓库只提供调用代码与链接。
+<a id="m3"></a>
 
-<a id="refs"></a>
+## 模块 3：计算机视觉
+
+| 文档                                                              | 关键内容                     | 演示                                                                             | 完成标志                |
+| ----------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------- | ----------------------- |
+| [01 视觉基础与工具](03-计算机视觉/理论/01-视觉基础与工具.md)       | 图像数组、BBox、IoU、NMS     | [cv_basics.ipynb](03-计算机视觉/demos/cv_basics/cv_basics.ipynb)                  | 能处理框格式与坐标      |
+| [02 CNN与ViT](03-计算机视觉/理论/02-CNN与ViT.md)                   | 卷积/池化/骨干、patch 注意力 | —                                                                               | 能解释两者差别          |
+| [03 GNN与点云](03-计算机视觉/理论/03-GNN与点云.md)                 | 消息传递、PointNet、场景图   | [GNN 演示](02-人工智能基础/demos/gnn_message_passing/README.md)                   | 能写出 GCN 一层         |
+| [04 目标检测与YOLO](03-计算机视觉/理论/04-目标检测与YOLO.md)       | 检测 head/loss/mAP/训练      | [pill_detection](03-计算机视觉/demos/pill_detection/README.md)                    | 能训练并读 mAP          |
+| [05 分割与SAM](03-计算机视觉/理论/05-分割与SAM.md)                 | 语义/实例/全景、SAM/SAM2     | [sam_depth_pipeline](03-计算机视觉/demos/sam_depth_pipeline/README.md)            | 能用框 prompt 得到 mask |
+| [06 深度估计](03-计算机视觉/理论/06-深度估计.md)                   | 相对深度、相机内参、反投影   | [sam_depth_pipeline](03-计算机视觉/demos/sam_depth_pipeline/README.md)            | 能判断近远与尺度        |
+| [07 三维重建与LingBot](03-计算机视觉/理论/07-三维重建与LingBot.md) | 点云/3DGS、流式重建          | [lingbot_map_demo.sh](03-计算机视觉/demos/sam_depth_pipeline/lingbot_map_demo.sh) | 能说明 GPU 启动条件     |
+| [08 从检测到抓取决策](03-计算机视觉/理论/08-从检测到抓取决策.md)   | 过滤/排序/PCA/坐标系         | [decision_demo.ipynb](03-计算机视觉/demos/decision/decision_demo.ipynb)           | 能算抓取中心/朝向/宽度  |
+
+<a id="m4"></a>
+
+## 模块 4：ROS 2 与 MuJoCo
+
+| 文档                                                         | 关键内容                       | 演示                                                   | 完成标志               |
+| ------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------ | ---------------------- |
+| [01 ROS2基础](04-ROS与MuJoCo/理论/01-ROS2基础.md)             | 节点/话题/服务/动作/工作空间   | [ros2_talk](04-ROS与MuJoCo/demos/ros2_talk/README.md)   | 能编译并启动节点       |
+| [02 ROS2通信](04-ROS与MuJoCo/理论/02-ROS2通信.md)             | pub/sub、QoS、launch           | [ros2_talk](04-ROS与MuJoCo/demos/ros2_talk/README.md)   | 两终端能收发 /chatter  |
+| [03 MuJoCo与机械臂](04-ROS与MuJoCo/理论/03-MuJoCo与机械臂.md) | MJCF、步进、2-DoF 运动学、渲染 | [mujoco_arm](04-ROS与MuJoCo/demos/mujoco_arm/README.md) | 能改关节目标并看到运动 |
+
+<a id="m5"></a>
+
+## 模块 5：LeRobot 与 VLA
+
+| 文档                                                                  | 关键内容                               | 演示                                                                       | 完成标志                  |
+| --------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------- | ------------------------- |
+| [01 LeRobot与SmolVLA](05-LeRobot与VLA/理论/01-LeRobot与SmolVLA.md)     | 数据/策略、SmolVLA 结构、flow matching | [action_chunk](05-LeRobot与VLA/demos/action_chunk/README.md)                | 能画 VLA 闭环             |
+| [02 动作序列输出与训练](05-LeRobot与VLA/理论/02-动作序列输出与训练.md) | (B, 50, d) 形状、队列、LIBERO 命令     | [action_chunk.ipynb](05-LeRobot与VLA/demos/action_chunk/action_chunk.ipynb) | 能解释 select_action 队列 |
+| [03 优化方案](05-LeRobot与VLA/理论/03-优化方案.md)                     | n_action_steps、数据、延迟、实验设计   | [smolvla_libero](05-LeRobot与VLA/demos/smolvla_libero/README.md)            | 能写出自己的实验表        |
+| [04 ROS2与LeRobot联调](05-LeRobot与VLA/理论/04-ROS2与LeRobot联调.md)   | 话题接口、时序、安全                   | [ROS 基础](04-ROS与MuJoCo/README.md)                                        | 能画出至少 5 个话题的拓扑 |
+
+<a id="m6"></a>
+
+## 模块 6：智能体开发
+
+| 文档 | 关键内容 | 演示 / 例子 | 完成标志 |
+| --- | --- | --- | --- |
+| [01 LangChain核心概念](06-智能体开发/理论/01-LangChain核心概念.md) | 消息/模型/工具、`create_agent`、中间件、v1 迁移 | [langchain_agent](06-智能体开发/demos/langchain_agent/README.md) | 能建一个带工具的智能体 |
+| [02 LangGraph状态与图](06-智能体开发/理论/02-LangGraph状态与图.md) | State/reducer、节点、条件边、检查点、人在环路 | [langgraph_workflow](06-智能体开发/demos/langgraph_workflow/README.md) | 能画出并解释状态图与循环终止条件 |
+| [03 工具调用与智能体模式](06-智能体开发/理论/03-工具调用与智能体模式.md) | 工具调用循环、工具设计、ReAct/Plan-Execute/多智能体 | [例子索引](06-智能体开发/examples/README.md) | 能设计带校验与超时的工具 |
+| [04 记忆与持久化](06-智能体开发/理论/04-记忆与持久化.md) | 短期/长期记忆、thread_id、消息裁剪、后端选型 | [tool_and_memory](06-智能体开发/demos/tool_and_memory/README.md) | 能实现暂停审批与断点恢复 |
+| [05 智能体与具身智能](06-智能体开发/理论/05-智能体与具身智能.md) | 分层架构、工具化感知/ROS/VLA、安全边界与评测 | [具身任务规划例子](06-智能体开发/examples/04-具身任务规划智能体.md) | 能说明智能体与动作块层的接口 |
+
+<a id="check"></a>
+
+## 验收清单
+
+- [ ] 00：针对一个研究问题写出含 AND/OR、短语与字段限定的检索式，并在四个平台检索
+- [ ] 00：按引用量排序并结合年份筛出 10 篇候选，完成摘要 A/B/C 分层
+- [ ] 00：对一篇 A 类论文，用文字复述其架构图/流程图，并用 AI 辅助提炼后回原文核验
+- [ ] 01：独立创建 conda 环境；用 uv 安装依赖；下载并加载 HF 模型
+- [ ] 01：解释 nvidia-smi 与 nvcc 的区别；判断 torch 是否使用 GPU
+- [ ] 01：写 Dockerfile 构建镜像并运行容器；说清镜像、容器、卷的区别
+- [ ] 02：不查资料说清 loss.backward/optimizer.step；手推一次梯度
+- [ ] 03：在药片数据集上完成一次训练到推理；读出 mAP50/mAP50-95
+- [ ] 03：用 SAM+Depth 得到 mask、相对远近与抓取朝向
+- [ ] 04：两个终端完成一次 ROS 2 收发；能读 `ros2 topic hz`
+- [ ] 04：改 MuJoCo 关节目标，解释位置伺服与重力影响
+- [ ] 05：从配置说出 chunk_size、n_action_steps、num_steps 的含义
+- [ ] 05：设计并跑一个 n_action_steps 对比实验，写出结论
+- [ ] 06：用 `create_agent` 建一个带 `@tool` 的智能体，解释工具调用闭环
+- [ ] 06：手写 `StateGraph`，说明 reducer、条件边与 `recursion_limit` 的作用
+- [ ] 06：用 `interrupt` + `Command(resume=...)` 完成一次人工审批与恢复
+- [ ] 06：说清智能体层与 05 章动作块层的频率/职责划分与安全边界
+
 ## 参考
-- [every-embodied](https://github.com/datawhalechina/every-embodied)（本项目的 04/06 参考）
+
+- [every-embodied](https://github.com/datawhalechina/every-embodied)
 - [Ultralytics](https://github.com/ultralytics/ultralytics)
 - [LeRobot](https://github.com/huggingface/lerobot) · [SmolVLA](https://huggingface.co/lerobot/smolvla_base) · [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
 - [SAM](https://github.com/facebookresearch/segment-anything) · [SAM2](https://github.com/facebookresearch/sam2) · [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)
