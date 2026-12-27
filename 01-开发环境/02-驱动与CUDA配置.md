@@ -1,8 +1,14 @@
 # 驱动与 CUDA 配置
-
+| 名称              | 例子                      | 作用                                        |
+| ----------------- | ------------------------- | ------------------------------------------- |
+| NVIDIA 驱动       | `nvidia-smi` 显示的版本 | 操作系统与 GPU 的桥梁   |
+| CUDA Toolkit      | `nvcc -V`     | 编译器/库| 
+| PyTorch CUDA  | `torch-...+cu128`   | 运行模型主要靠它         |
+**`nvidia-smi` 里的 "CUDA Version" 是驱动最高支持的 CUDA 版本**
 <a id="toc"></a>
+
 ## 目录
-- [四个东西](#concepts)
+
 - [一键检查](#check)
 - [安装驱动](#driver)
 - [CUDA Toolkit 与 cuDNN](#toolkit)
@@ -12,19 +18,10 @@
 - [常见错误](#errors)
 - [演示](#demo)
 
-<a id="concepts"></a>
-## 四个东西
-| 名称 | 例子 | 作用 |
-| --- | --- | --- |
-| NVIDIA 驱动 | `nvidia-smi` 显示的版本 | 操作系统与 GPU 的桥梁 |
-| CUDA Toolkit | `nvcc -V` | 编译器/库，**编译 CUDA 扩展时才必需** |
-| cuDNN | `libcudnn` | 深度学习算子库，很多轮子已自带 |
-| PyTorch CUDA 轮子 | `torch-...+cu128` | 自带 CUDA runtime，运行模型主要靠它 |
-
-**关键：`nvidia-smi` 里的 "CUDA Version" 是驱动最高支持的 CUDA 版本，不是已安装的 CUDA Toolkit。**
-
 <a id="check"></a>
+
 ## 一键检查
+
 ```bash
 nvidia-smi
 nvcc --version          # 没有则为 not found
@@ -35,10 +32,11 @@ if torch.cuda.is_available():
     print(torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))
 PY
 ```
-也可以直接跑 [cuda_check.py](../demos/scripts/cuda_check.py)。
 
 <a id="driver"></a>
+
 ## 安装驱动
+
 Ubuntu 常见做法：
 
 ```bash
@@ -54,8 +52,11 @@ nvidia-smi
 - 使用 `.run` 安装器时严格按 NVIDIA 文档，避免与 apt 版本混装。
 
 <a id="toolkit"></a>
+
 ## CUDA Toolkit 与 cuDNN
+
 什么时候需要系统 Toolkit：
+
 - 编译 `flash-attn`、FlashInfer、Kaolin、自定义 CUDA 扩展；
 - 需要 `nvcc` 的设备端编译。
 
@@ -70,7 +71,9 @@ export LD_LIBRARY_PATH="$CUDA_HOME/lib64:$LD_LIBRARY_PATH"
 cuDNN 尽量用与 PyTorch/CUDA 匹配的包，不要随意复制多个版本的 `libcudnn*.so`。
 
 <a id="torch"></a>
+
 ## PyTorch 与 CUDA 轮子
+
 先确定目标 CUDA 版本，再选 PyTorch 官网给出的安装命令。CPU/GPU 两种示例：
 
 ```bash
@@ -83,17 +86,21 @@ uv pip install --python "$CONDA_PREFIX/bin/python" torch torchvision --index-url
 装完一定检查 `torch.cuda.is_available()`、`device_name`、`capability`，以及 `torch.backends.cudnn.version()`。
 
 <a id="compat"></a>
+
 ## 兼容性
-| 关系 | 规则 |
-| --- | --- |
-| 驱动 ↔ CUDA runtime | 驱动版本必须足够新；具体对照 NVIDIA/cuDNN 官方表 |
-| PyTorch ↔ CUDA 轮子 | 用官网匹配的 `cuXXX`；不要手改库路径硬凑 |
-| PyTorch ↔ 系统 Toolkit | 系统 Toolkit 版本不影响普通推理；编译扩展时要匹配 |
-| GPU 架构 ↔ CUDA | 新架构（如 Blackwell）需要更新的 CUDA/PyTorch；旧轮子可能无 kernel |
-| 多版本共存 | 用 `CUDA_HOME`/`PATH` 明确选一个，避免 `LD_LIBRARY_PATH` 指到另一版 |
+
+| 关系                    | 规则                                                                      |
+| ----------------------- | ------------------------------------------------------------------------- |
+| 驱动 ↔ CUDA runtime    | 驱动版本必须足够新；具体对照 NVIDIA/cuDNN 官方表                          |
+| PyTorch ↔ CUDA 轮子    | 用官网匹配的 `cuXXX`；不要手改库路径硬凑                                |
+| PyTorch ↔ 系统 Toolkit | 系统 Toolkit 版本不影响普通推理；编译扩展时要匹配                         |
+| GPU 架构 ↔ CUDA        | 新架构（如 Blackwell）需要更新的 CUDA/PyTorch；旧轮子可能无 kernel        |
+| 多版本共存              | 用 `CUDA_HOME`/`PATH` 明确选一个，避免 `LD_LIBRARY_PATH` 指到另一版 |
 
 <a id="gpu"></a>
+
 ## 多卡与环境变量
+
 ```bash
 CUDA_VISIBLE_DEVICES=0 python train.py       # 只看第 0 张卡
 CUDA_VISIBLE_DEVICES=0,1 python train.py     # 看 0、1 号卡
@@ -104,18 +111,22 @@ CUDA_VISIBLE_DEVICES=0,1 python train.py     # 看 0、1 号卡
 - 编译 CUDA 扩展可临时设 `TORCH_CUDA_ARCH_LIST`；不确定时先查看 GPU capability。
 
 <a id="errors"></a>
+
 ## 常见错误
-| 现象 | 可能原因/处理 |
-| --- | --- |
-| `nvidia-smi` 失败 | 驱动没装/容器没挂 GPU/驱动损坏 |
-| `torch.cuda.is_available()==False` | 装了 CPU wheel、或驱动/容器不可见 GPU |
-| CUDA out of memory | 减小 batch/imgsz，检查残留进程与缓存 |
-| "no kernel image" | GPU 架构太新/太旧，换匹配 CUDA 的轮子 |
-| `libcudart.so` 找不到 | `LD_LIBRARY_PATH` 指向错误或库缺失 |
-| 驱动版本太旧 | 升级驱动；不要只升级 Toolkit |
-| nvcc 正常但 torch 不可用 | 两者是不同东西；检查 torch 的 CUDA 版本 |
+
+| 现象                                 | 可能原因/处理                           |
+| ------------------------------------ | --------------------------------------- |
+| `nvidia-smi` 失败                  | 驱动没装/容器没挂 GPU/驱动损坏          |
+| `torch.cuda.is_available()==False` | 装了 CPU wheel、或驱动/容器不可见 GPU   |
+| CUDA out of memory                   | 减小 batch/imgsz，检查残留进程与缓存    |
+| "no kernel image"                    | GPU 架构太新/太旧，换匹配 CUDA 的轮子   |
+| `libcudart.so` 找不到              | `LD_LIBRARY_PATH` 指向错误或库缺失    |
+| 驱动版本太旧                         | 升级驱动；不要只升级 Toolkit            |
+| nvcc 正常但 torch 不可用             | 两者是不同东西；检查 torch 的 CUDA 版本 |
 
 <a id="demo"></a>
+
 ## 演示
+
 - [cuda_check.py](../demos/scripts/cuda_check.py)
 - [CUDA 环境变量示例](../demos/scripts/config_examples/profile.d/10-cuda.sh)

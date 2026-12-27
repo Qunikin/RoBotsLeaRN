@@ -101,9 +101,9 @@
 
 - [ ] 01：独立创建 conda 环境、用 uv 安装依赖、下载并加载 HF 模型
 - [ ] 01：写 Dockerfile 构建镜像并运行容器，然后打包成 tar.gz 文件
-- [ ] 02：不查资料说清 loss.backward/optimizer.step；手推一次梯度
-- [ ] 03：在药片数据集上完成一次训练到推理；读出 mAP50/mAP50-95
-- [ ] 03：用 SAM+Depth 得到 mask、相对远近与抓取朝向
+- [ ] 02：写一个线性回归二元依次方程的神经网络
+- [ ] 03：在药片数据集上完成一次yolo训练到推理，也可以寻找其他数据集
+- [ ] 03：用 SAM+Depth ，分割出图像并返回距离
 - [ ] 04：两个终端完成一次 ROS 2 收发；能读 `ros2 topic hz`
 - [ ] 04：改 MuJoCo 关节目标，解释位置伺服与重力影响
 - [ ] 05：从配置说出 chunk_size、n_action_steps、num_steps 的含义
