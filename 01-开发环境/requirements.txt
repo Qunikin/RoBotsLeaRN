@@ -1,4 +1,0 @@
-# 01 开发环境：Hugging Face 下载与推理演示
-huggingface_hub>=0.30
-transformers>=4.56
-torch>=2.7

@@ -2,6 +2,7 @@
 
 <a id="toc"></a>
 ## 目录
+- [安装软件](#install)
 - [路径与查看](#path)
 - [文件操作](#files)
 - [文本与搜索](#text)
@@ -10,7 +11,11 @@
 - [磁盘与内存](#disk)
 - [网络与远程](#net)
 - [归档与包管理](#archive)
-- [练习](#lab)
+
+<a id="install"></a>
+## 安装软件
+apt install packagename
+dpkg -i package.deb
 
 <a id="path"></a>
 ## 路径与查看
@@ -94,13 +99,3 @@ zip -r data.zip data/
 unzip data.zip
 ```
 
-- 系统包：`apt` / `dnf`；Python 包：conda 环境内的 `uv pip`。
-- `sudo apt install` 是系统级安装；conda/uv 是环境级安装，不要混用。
-- 包类型细节见 [07-Linux软件包类型](07-Linux软件包类型.md)。
-
-<a id="lab"></a>
-## 练习
-```bash
-bash 01-开发环境/demos/scripts/linux_commands_demo.sh
-```
-自己加练：找当前目录下最大的 5 个文件、统计日志里出现最多的词、用 `tmux` 跑一个 10 秒的循环并中途断开再连回。
