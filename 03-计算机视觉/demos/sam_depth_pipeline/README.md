@@ -16,7 +16,7 @@
 <a id="prepare"></a>
 ## 准备
 需要 3 份权重：
-- 药片检测权重：[../pill_detection/weights/pill_yolo26n_best.pt](../pill_detection/weights/pill_yolo26n_best.pt)
+- 驾驶场景检测权重：[../autodriving_vr/weights/autodriving_yolo_best.pt](../autodriving_vr/weights/autodriving_yolo_best.pt)
 - SAM：[facebook/sam-vit-base](https://huggingface.co/facebook/sam-vit-base)
 - Depth：[depth-anything/Depth-Anything-V2-Small-hf](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf)
 
@@ -32,7 +32,7 @@ hf download depth-anything/Depth-Anything-V2-Small-hf --local-dir models/Depth-A
 cd 03-计算机视觉/demos/sam_depth_pipeline
 python pipeline.py
 # 等价 CLI 参数
-python pipeline.py --weights ../pill_detection/weights/pill_yolo26n_best.pt \
+python pipeline.py --weights ../autodriving_vr/weights/autodriving_yolo_best.pt \
   --conf 0.25 --max-boxes 80 --top-k 5
 ```
 

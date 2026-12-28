@@ -26,22 +26,22 @@
 | 演示 | 说明 |
 | --- | --- |
 | [cv_basics](demos/cv_basics/cv_basics.ipynb) | OpenCV 基础 Jupyter，读图/画框/张量/IoU/NMS |
-| [pill_detection](demos/pill_detection/README.md) | 药片检测数据集、YOLO26n 训练与推理 |
+| [autodriving_vr](demos/autodriving_vr/README.md) | AutoDrivingVR 采集/标注 → YOLO26n 训练/推理；单场景决策树（行车跟随为示例） |
 | [sam_depth_pipeline](demos/sam_depth_pipeline/README.md) | YOLO → SAM → 深度三联图，含 LingBot 启动脚本 |
 | [decision](demos/decision/README.md) | 从掩码与深度选目标、算抓取朝向/宽度 |
 
-![YOLO + SAM + Depth](demos/sam_depth_pipeline/outputs/yolo_sam_depth.png)
+![行车跟随演示](demos/autodriving_vr/decision_tree/assets/follow_demo.png)
 
 <a id="dataset"></a>
 ## 数据集
 | 项 | 值 |
 | --- | --- |
-| 路径 | `demos/pill_detection/medical-pills/`（原始 zip 在项目根） |
-| 类别 | 1 类：`pill` |
-| 训练/验证 | 395 / 112 张图 |
-| 标注框 | 5594 个（train 4704 + val 890） |
-| 格式 | YOLO txt：`class cx cy w h`（归一化） |
-| 来源 | [Ultralytics medical-pills](https://docs.ultralytics.com/datasets/detect/medical-pills) |
+| 路径 | `demos/autodriving_vr/data/`（内置 500 张，平台可继续采集） |
+| 类别 | 8 类：`roadblock` / 三色灯 / 两档限速牌 / `person` / `car` |
+| 训练/验证 | 400 / 100 张图，共 942 框 |
+| 原始标注 | 平台 JSON：`[x1, y1, x2, y2, class_id]`（像素） |
+| YOLO 格式 | 由 [convert_to_yolo.py](demos/autodriving_vr/convert_to_yolo.py) 生成 `class cx cy w h`（归一化） |
+| 来源 | AutoDrivingVR 仿真平台（便携版 zip 在项目根） |
 
 <a id="quickstart"></a>
 ## 快速开始
@@ -55,13 +55,16 @@ python -m pip install -U uv
 uv pip install --python "$CONDA_PREFIX/bin/python" torch torchvision --index-url https://download.pytorch.org/whl/cpu
 uv pip install --python "$CONDA_PREFIX/bin/python" -r 03-计算机视觉/requirements.txt
 
-python 03-计算机视觉/demos/pill_detection/train.py --model models/yolo26/yolo26n.pt --epochs 40 --imgsz 416 --batch 16 --device cpu --name pill_yolo_cpu
-python 03-计算机视觉/demos/pill_detection/predict.py --weights 03-计算机视觉/demos/pill_detection/weights/pill_yolo26n_best.pt --limit 4
+# AutoDrivingVR：转换标注 -> 训练 -> 推理 -> 决策树演示
+python 03-计算机视觉/demos/autodriving_vr/convert_to_yolo.py
+python 03-计算机视觉/demos/autodriving_vr/train.py --model models/yolo26/yolo26n.pt --epochs 60 --imgsz 416 --batch 16 --device cpu --name autodriving_yolo_cpu
+python 03-计算机视觉/demos/autodriving_vr/predict.py --weights 03-计算机视觉/demos/autodriving_vr/weights/autodriving_yolo_best.pt --limit 4
+python 03-计算机视觉/demos/autodriving_vr/decision_tree/demo_follow.py
 cd 03-计算机视觉/demos/sam_depth_pipeline && python pipeline.py
 cd ../decision && python -m pytest -q
 ```
 
-本仓库 CPU 训练结果（40 epochs，imgsz 416）：precision 0.980、recall 0.989、mAP50 0.988、mAP50-95 0.842。完整 640 分辨率/更长训练建议用 GPU。
+本仓库 CPU 训练结果见 [autodriving_vr README](demos/autodriving_vr/README.md)。完整 640 分辨率/更长训练建议用 GPU。
 
 <a id="models"></a>
 ## 模型下载
@@ -72,5 +75,5 @@ hf download facebook/sam-vit-base --local-dir models/sam-vit-base
 hf download depth-anything/Depth-Anything-V2-Small-hf --local-dir models/Depth-Anything-V2-Small-hf
 ```
 
-- 仓库内已带 CPU 训练的 `pill_yolo26n_best.pt`（约 5.2 MB）。
+- 仓库内已带 CPU 训练的 `autodriving_yolo_best.pt`（约 5 MB，见 autodriving_vr/weights/）。
 - SAM/Depth 权重约 460 MB，已被 `.gitignore` 忽略，需要本地下载。

@@ -1,0 +1,13 @@
+# AutoDrivingVR 数据集：由 convert_to_yolo.py 从平台 JSON 标注生成
+train: ../dataset/images/train
+val: ../dataset/images/val
+nc: 8
+names:
+  0: roadblock
+  1: red_light
+  2: green_light
+  3: yellow_light
+  4: speed_limit_30
+  5: speed_limit_60
+  6: person
+  7: car

@@ -48,7 +48,8 @@ conda activate embodied
 python -m pip install -U uv
 export HF_HOME=/root/autodl-tmp/hf
 export HF_ENDPOINT=https://hf-mirror.com
-uv pip install --python "$CONDA_PREFIX/bin/python" -r 01-开发环境/requirements.txt
+# 按你要跑的模块选 requirements，例如 03-计算机视觉：
+uv pip install --python "$CONDA_PREFIX/bin/python" -r 03-计算机视觉/requirements.txt
 ```
 
 - 首次进环境确认：`nvidia-smi`、`python -c "import torch; print(torch.cuda.is_available())"`。

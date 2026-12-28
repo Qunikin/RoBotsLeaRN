@@ -1,6 +1,6 @@
 # 具身智能学习大纲
 
-<a id="toc"></a>
+本项目只是给一个大纲，实际是远远不够的，大部分还需要自己摸索。<a id="toc"></a>
 
 ## 目录
 
@@ -11,7 +11,6 @@
 - [模块 4：ROS 2 与 MuJoCo](#m4)
 - [模块 5：LeRobot 与 VLA](#m5)
 - [模块 6：智能体开发](#m6)
-- [验收清单](#check)
 
 <a id="m0"></a>
 
@@ -27,15 +26,13 @@
 
 | 文档                                                      | 关键内容                            | 演示                                                                      | 完成标志                    |
 | --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------- | --------------------------- |
-| [01 Python虚拟环境](01-开发环境/理论/01-Python虚拟环境.md) | conda 建环境、uv 装依赖、可编辑安装 | [uv_editable_demo](01-开发环境/demos/uv_editable_demo/README.md)           | 能独立建/删环境             |
-| [02 uv工具](01-开发环境/理论/02-uv工具.md)                 | uv pip/tool、缓存                   | [uv_conda_hf_demo.sh](01-开发环境/demos/scripts/uv_conda_hf_demo.sh)       | 会用 --python 绑定环境      |
-| [03 HuggingFace](01-开发环境/理论/03-HuggingFace使用.md)   | 镜像/登录/下载/缓存                 | [hf_download_demo.py](01-开发环境/demos/scripts/hf_download_demo.py)       | 能下载并加载本地模型        |
-| [04 AutoDL](01-开发环境/理论/04-AutoDL使用.md)             | 租卡/数据盘/端口/tmux               | —                                                                        | 能上传数据并跑长任务        |
-| [05 Linux基础](01-开发环境/理论/05-Linux基础命令.md)       | 文件/权限/进程/网络/归档            | [linux_commands_demo.sh](01-开发环境/demos/scripts/linux_commands_demo.sh) | 不看教程能完成常用操作      |
-| [06 Linux环境配置](01-开发环境/理论/06-Linux环境配置.md)   | .bashrc/profile.d/PATH/conda        | [config_examples](01-开发环境/demos/scripts/config_examples/README.md)     | 能定位环境变量来源          |
-| [07 软件包类型](01-开发环境/理论/07-Linux软件包类型.md)    | apt/deb/源码/run/conda/wheel        | —                                                                        | 知道该用 apt、conda 还是 uv |
-| [08 驱动与CUDA](01-开发环境/理论/08-驱动与CUDA配置.md)     | 驱动/Toolkit/cuDNN/PyTorch 轮子     | [cuda_check.py](01-开发环境/demos/scripts/cuda_check.py)                   | 能判断 torch 为什么不用 GPU |
-| [09 Docker使用教程](01-开发环境/理论/09-Docker使用教程.md) | 镜像/容器/卷、Dockerfile、GPU 容器  | [docker_demo](01-开发环境/demos/docker_demo/README.md)                     | 能构建镜像并运行容器        |
+| [00 Linux基础命令](01-开发环境/00-Linux基础命令.md)     | 安装/路径/文件/文本/权限/进程   | —                                    | 不看教程能完成常用操作      |
+| [01 Python虚拟环境](01-开发环境/01-Python虚拟环境.md)   | conda 建环境、uv 装依赖、可编辑安装 | —                                 | 能独立建/删环境             |
+| [02 驱动与CUDA](01-开发环境/02-驱动与CUDA配置.md)       | 驱动/Toolkit/cuDNN/PyTorch 轮子 | —                                    | 能判断 torch 为什么不用 GPU |
+| [03 HuggingFace](01-开发环境/03-HuggingFace使用.md)     | 镜像/登录/下载/缓存             | —                                    | 能下载并加载本地模型        |
+| [04 Linux环境配置](01-开发环境/04-Linux环境配置.md)     | .bashrc/profile.d/PATH/conda    | —                                    | 能定位环境变量来源          |
+| [05 AutoDL](01-开发环境/05-AutoDL使用.md)               | 租卡/数据盘/端口/tmux           | —                                    | 能上传数据并跑长任务        |
+| [06 Docker使用教程](01-开发环境/06-Docker使用教程.md)   | 镜像/容器/卷、Dockerfile、GPU 容器 | —                                 | 能构建镜像并运行容器        |
 
 <a id="m2"></a>
 
@@ -56,7 +53,7 @@
 | [01 视觉基础与工具](03-计算机视觉/理论/01-视觉基础与工具.md)       | 图像数组、BBox、IoU、NMS     | [cv_basics.ipynb](03-计算机视觉/demos/cv_basics/cv_basics.ipynb)                  | 能处理框格式与坐标      |
 | [02 CNN与ViT](03-计算机视觉/理论/02-CNN与ViT.md)                   | 卷积/池化/骨干、patch 注意力 | —                                                                               | 能解释两者差别          |
 | [03 GNN与点云](03-计算机视觉/理论/03-GNN与点云.md)                 | 消息传递、PointNet、场景图   | [GNN 演示](02-人工智能基础/demos/gnn_message_passing/README.md)                   | 能写出 GCN 一层         |
-| [04 目标检测与YOLO](03-计算机视觉/理论/04-目标检测与YOLO.md)       | 检测 head/loss/mAP/训练      | [pill_detection](03-计算机视觉/demos/pill_detection/README.md)                    | 能训练并读 mAP          |
+| [04 目标检测与YOLO](03-计算机视觉/理论/04-目标检测与YOLO.md)       | 检测 head/loss/mAP/训练      | [autodriving_vr](03-计算机视觉/demos/autodriving_vr/README.md)                    | 能训练并读 mAP          |
 | [05 分割与SAM](03-计算机视觉/理论/05-分割与SAM.md)                 | 语义/实例/全景、SAM/SAM2     | [sam_depth_pipeline](03-计算机视觉/demos/sam_depth_pipeline/README.md)            | 能用框 prompt 得到 mask |
 | [06 深度估计](03-计算机视觉/理论/06-深度估计.md)                   | 相对深度、相机内参、反投影   | [sam_depth_pipeline](03-计算机视觉/demos/sam_depth_pipeline/README.md)            | 能判断近远与尺度        |
 | [07 三维重建与LingBot](03-计算机视觉/理论/07-三维重建与LingBot.md) | 点云/3DGS、流式重建          | [lingbot_map_demo.sh](03-计算机视觉/demos/sam_depth_pipeline/lingbot_map_demo.sh) | 能说明 GPU 启动条件     |
@@ -102,8 +99,9 @@
 - [ ] 01：独立创建 conda 环境、用 uv 安装依赖、下载并加载 HF 模型
 - [ ] 01：写 Dockerfile 构建镜像并运行容器，然后打包成 tar.gz 文件
 - [ ] 02：写一个线性回归二元依次方程的神经网络
-- [ ] 03：在药片数据集上完成一次yolo训练到推理，也可以寻找其他数据集
+- [ ] 03：在 AutoDrivingVR 数据集上完成一次yolo训练到推理，也可以寻找其他数据集
 - [ ] 03：用 SAM+Depth ，分割出图像并返回距离
+- [ ] 03：写一棵单场景决策树（行车跟随为示例），跑通对应场景代码
 - [ ] 04：两个终端完成一次 ROS 2 收发；能读 `ros2 topic hz`
 - [ ] 04：改 MuJoCo 关节目标，解释位置伺服与重力影响
 - [ ] 05：从配置说出 chunk_size、n_action_steps、num_steps 的含义

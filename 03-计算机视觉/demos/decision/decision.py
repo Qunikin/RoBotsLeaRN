@@ -48,7 +48,7 @@ def image_moments_geometry(mask: np.ndarray) -> dict[str, Any]:
         "major_axis_px": float(major_px),
         "minor_axis_px": float(minor_px),
         "major_yaw_deg": float(major_yaw),
-        # 平行夹爪张开方向最好沿药片短轴，即长轴方向旋转 90°
+        # 平行夹爪张开方向最好沿目标短轴，即长轴方向旋转 90°
         "grasp_yaw_deg": float((major_yaw + 90.0) % 180.0),
     }
 

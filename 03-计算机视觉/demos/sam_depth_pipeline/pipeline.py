@@ -24,8 +24,8 @@ from ultralytics import YOLO
 
 BASE = Path(__file__).resolve().parent
 REPO = BASE.parents[2]
-DEFAULT_IMAGE = REPO / "03-计算机视觉/demos/pill_detection/medical-pills/images/val/gv_plate_029.jpg"
-DEFAULT_WEIGHTS = REPO / "03-计算机视觉/demos/pill_detection/weights/pill_yolo26n_best.pt"
+DEFAULT_IMAGE = REPO / "03-计算机视觉/demos/autodriving_vr/data/images/img_00402.jpg"
+DEFAULT_WEIGHTS = REPO / "03-计算机视觉/demos/autodriving_vr/weights/autodriving_yolo_best.pt"
 DEFAULT_SAM = REPO / "models/sam-vit-base"
 DEFAULT_DEPTH = REPO / "models/Depth-Anything-V2-Small-hf"
 

@@ -126,7 +126,7 @@ docker run -it --rm \
 
 <a id="dockerfile"></a>
 ## 写 Dockerfile
-配套演示：[docker_demo](../demos/docker_demo/README.md)。最小可用模板（延续本项目的 uv 习惯）：
+最小可用 Dockerfile 模板（延续本项目的 uv 习惯）：
 
 ```dockerfile
 FROM python:3.12-slim
@@ -163,7 +163,7 @@ docker run -it --rm robotslearn-hello:0.1 bash   # 进容器手排查
 
 <a id="compose"></a>
 ## docker compose
-多容器/带卷/带环境变量的服务用一份 `compose.yaml` 描述（见 [docker_demo/compose.yaml](../demos/docker_demo/compose.yaml)）：
+多容器/带卷/带环境变量的服务用一份 `compose.yaml` 描述：
 
 ```yaml
 services:
@@ -187,7 +187,7 @@ ROS 2 联调、训练服务 + TensorBoard 等多进程场景，compose 比一长
 
 <a id="gpu"></a>
 ## GPU 与容器
-容器里看不到 GPU 是默认行为；要让 PyTorch 在容器内用 CUDA，宿主机只需 **NVIDIA 驱动**，CUDA/cuDNN 由镜像提供（呼应 [08-驱动与CUDA配置](08-驱动与CUDA配置.md) 的分层关系）：
+容器里看不到 GPU 是默认行为；要让 PyTorch 在容器内用 CUDA，宿主机只需 **NVIDIA 驱动**，CUDA/cuDNN 由镜像提供（呼应 [02-驱动与CUDA配置](02-驱动与CUDA配置.md) 的分层关系）：
 
 ```bash
 # 1) 宿主机装 NVIDIA Container Toolkit

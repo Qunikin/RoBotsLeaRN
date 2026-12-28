@@ -15,7 +15,7 @@ jupyter notebook cv_basics.ipynb
 
 <a id="content"></a>
 ## 内容
-- 读取药片图像，认识 HWC/RGB/BGR/灰度
+- 读取 AutoDrivingVR 仿真场景图，认识 HWC/RGB/BGR/灰度
 - 解析 YOLO 标签并画框
 - resize、翻转、旋转、Otsu 阈值、Canny
 - HWC→CHW、归一化
@@ -28,6 +28,6 @@ jupyter notebook cv_basics.ipynb
 | 图 | 内容 |
 | --- | --- |
 | [gray.png](outputs/gray.png) | 灰度图 |
-| [boxes.png](outputs/boxes.png) | 50 个药片框 |
+| [boxes.png](outputs/boxes.png) | 3 个目标框（红绿灯/限速牌/路障） |
 | [transforms.png](outputs/transforms.png) | resize/flip/rotate |
 | [threshold_edges.png](outputs/threshold_edges.png) | 阈值与 Canny |

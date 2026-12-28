@@ -52,38 +52,41 @@
 
 <a id="train"></a>
 ## 数据集与训练
-本仓库使用 medical-pills：
+本仓库使用 AutoDrivingVR 仿真采集的自动驾驶场景数据：
 
 ```text
-images/train: 395    labels/train: 395    框: 4704
-images/val:   112    labels/val:   112    框: 890
-类别: 0 -> pill
+images/train: 400    labels/train: 400    框: 762
+images/val:   100    labels/val:   100    框: 180
+类别: 8 -> roadblock/red_light/green_light/yellow_light/
+        speed_limit_30/speed_limit_60/person/car
 格式: class cx cy w h (归一化为 [0,1])
 ```
 
-训练配置：[pill-local.yaml](../demos/pill_detection/medical-pills/pill-local.yaml) 不写 `path`，默认以 yaml 所在目录为数据根。
+原始标注是平台导出的 JSON 像素框 `[x1, y1, x2, y2, class_id]`，先用 [convert_to_yolo.py](../demos/autodriving_vr/convert_to_yolo.py) 转成上面的 YOLO 布局；训练配置：[autodriving_vr.yaml](../demos/autodriving_vr/autodriving_vr.yaml) 不写 `path`，默认以 yaml 所在目录为数据根。
 
 ```bash
 # 从项目根目录
-python 03-计算机视觉/demos/pill_detection/train.py \
-  --model models/yolo26/yolo26n.pt --epochs 40 --imgsz 416 --batch 16 --device cpu
-python 03-计算机视觉/demos/pill_detection/predict.py \
-  --weights 03-计算机视觉/demos/pill_detection/weights/pill_yolo26n_best.pt --limit 4
+python 03-计算机视觉/demos/autodriving_vr/convert_to_yolo.py
+python 03-计算机视觉/demos/autodriving_vr/train.py \
+  --model models/yolo26/yolo26n.pt --epochs 60 --imgsz 416 --batch 16 --device cpu
+python 03-计算机视觉/demos/autodriving_vr/predict.py \
+  --weights 03-计算机视觉/demos/autodriving_vr/weights/autodriving_yolo_best.pt --limit 4
 ```
 
 - 想更快只做冒烟：加 `--fraction 0.2 --epochs 2 --imgsz 320`。
 - 正式训练建议 GPU + `imgsz 640` + 更多 epochs；本仓库 CPU 演示是为了先跑通全链路，不追求 SOTA。
+- 新增图片：用项目根的 AutoDrivingVR.zip 便携版采集/标注（见 autodriving_vr README），导出的 JSON 放进 `data/` 后重跑转换即可。
 - 权重默认从 HF/Ultralytics 下载；国内可在 [README](../README.md) 找镜像下载命令。
 
 <a id="result"></a>
 ## 本仓库结果
-CPU 训练（40 epochs，imgsz 416，batch 16）的 best 权重在验证集上 precision 0.980、recall 0.989、mAP50 0.988、mAP50-95 0.842，已保存为 [pill_yolo26n_best.pt](../demos/pill_detection/weights/pill_yolo26n_best.pt)。训练曲线/验证样例：
+CPU 训练（60 epochs，imgsz 416，batch 16）的 best 权重（epoch 41）在验证集上 precision 0.888、recall 0.953、mAP50 0.947、mAP50-95 0.799，已保存为 [autodriving_yolo_best.pt](../demos/autodriving_vr/weights/autodriving_yolo_best.pt)。训练曲线/验证样例：
 
-![训练曲线](../demos/pill_detection/assets/train_results.png)
+![训练曲线](../demos/autodriving_vr/assets/train_results.png)
 
-（完整指标见 [assets/metrics.json](../demos/pill_detection/assets/metrics.json)，数据检查见 [check_dataset.py](../demos/pill_detection/check_dataset.py)。）
+（完整指标见 [assets/metrics.json](../demos/autodriving_vr/assets/metrics.json)，数据检查见 [check_dataset.py](../demos/autodriving_vr/check_dataset.py)。）
 
 <a id="demo"></a>
 ## 演示
-- [pill_detection](../demos/pill_detection/README.md)：训练、推理、权重、数据检查。
+- [autodriving_vr](../demos/autodriving_vr/README.md)：数据转换、训练、推理、行车跟随决策树（最终任务）。
 - [sam_depth_pipeline](../demos/sam_depth_pipeline/README.md)：用检测框继续做分割和深度。

@@ -19,5 +19,10 @@ runs/
 wandb/
 *.log
 
+# AutoDrivingVR 转换/推理产物（重跑脚本即可重建）
+03-计算机视觉/demos/autodriving_vr/dataset/
+03-计算机视觉/demos/autodriving_vr/outputs/
+03-计算机视觉/demos/autodriving_vr/decision_tree/outputs/
+
 # 编辑器/系统
 .DS_Store

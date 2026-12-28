@@ -10,7 +10,6 @@
 - [加载模型](#load)
 - [缓存、镜像与离线](#cache)
 - [常见错误](#errors)
-- [演示](#demo)
 
 <a id="objects"></a>
 ## Hub 对象
@@ -114,8 +113,3 @@ print(tok.decode(model.generate(**tok("Hello", return_tensors="pt"), max_new_tok
 | 429 Too Many Requests | 镜像频率限制，等待后重试，避免并发狂下 |
 | 连接超时/SSL | 切换 `HF_ENDPOINT`，或检查代理/网络 |
 | 离线找不到文件 | 先联网完成 `snapshot_download`，再带 `local_files_only=True` |
-
-<a id="demo"></a>
-## 演示
-- [hf_download_demo.py](../demos/scripts/hf_download_demo.py)（默认使用 `hf-internal-testing/tiny-random-gpt2`）
-- [uv_conda_hf_demo.sh](../demos/scripts/uv_conda_hf_demo.sh)
